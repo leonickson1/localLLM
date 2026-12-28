@@ -9,9 +9,13 @@
 Private AI assistant that runs entirely on your device. No cloud, no accounts, no tracking.
 
 <p align="center">
-  <a href="https://apps.apple.com/us/app/priv-ai/id6765706001">
-    <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store" height="50" />
+  <a href="https://github.com/leonickson1/localLLM/releases/latest">
+    <img src="https://img.shields.io/github/v/release/leonickson1/localLLM?label=Download%20the%20IPA&logo=apple&style=for-the-badge" alt="Download the IPA" />
   </a>
+</p>
+
+<p align="center">
+  Not on the App Store right now: <a href="#install-without-the-app-store">sideload the IPA</a> or <a href="#building-from-source">build it from source</a>.
 </p>
 
 <p align="center">
@@ -25,7 +29,7 @@ Private AI assistant that runs entirely on your device. No cloud, no accounts, n
 ## What it does
 
 - **Chat** with AI models downloaded to your device
-- **Experimental: a 35-billion-parameter model on your iPhone.** [Qwen 3.6 35B](https://huggingface.co/Leonickson/Qwen3.6-35B-A3B-qpack) streams its weights from storage via the [Swiftlet](https://github.com/leonickson1/Swiftlet) engine instead of loading into memory, so it runs in about 2.5 GB of RAM. Find it in Settings under Experimental Models. This ships in the newest app version, which may still be in App Store review; if you do not see it yet, check back in a couple of days, or build the app from source below to try it today.
+- **Experimental: a 35-billion-parameter model on your iPhone.** [Qwen 3.6 35B](https://huggingface.co/Leonickson/Qwen3.6-35B-A3B-qpack) streams its weights from storage via the [Swiftlet](https://github.com/leonickson1/Swiftlet) engine instead of loading into memory, so it runs in about 2.5 GB of RAM. Find it in Settings under Experimental Models. It is in the IPA on the [Releases](https://github.com/leonickson1/localLLM/releases) page and in source builds.
 - **Health insights** from Apple HealthKit data with AI coaching
 - **Finance tracking** from uploaded bank/credit card statements (PDF or image)
 - **Image analysis** via on-device OCR
@@ -40,6 +44,15 @@ Regular models run through [llama.cpp](https://github.com/ggerganov/llama.cpp) u
 The experimental 35B runs on Swiftlet, a Swift + Metal engine that keeps a small dense core resident and streams the model's Mixture-of-Experts weights from storage per token. The model itself comes from [Hugging Face](https://huggingface.co/Leonickson/Qwen3.6-35B-A3B-qpack) as a resumable in-app download of about 18 GB.
 
 For health and finance features, the app uses Apple's on-device frameworks (HealthKit, Vision OCR, PDFKit) to gather data, then feeds it as context to the LLM for analysis.
+
+## Install without the App Store
+
+Priv AI is not currently on the App Store. Each [release](https://github.com/leonickson1/localLLM/releases) has an `.ipa` you can sideload:
+
+- **AltStore, SideStore or Sideloadly:** open the `.ipa` in one of them and sign it with your own Apple ID. With a free Apple ID the app has to be re-signed every 7 days; AltStore and SideStore can refresh it in the background.
+- **TrollStore** (only on the iOS versions it supports): open the `.ipa` in TrollStore. It keeps the app's entitlements and does not expire.
+
+The `.ipa` is ad-hoc signed and includes the app's entitlements (HealthKit and the increased memory limit). Whether your sideloaded copy keeps them depends on the tool and your Apple ID. If HealthKit or the streamed 35B model does not work, build from source with your own team instead (below).
 
 ## Building from source
 
